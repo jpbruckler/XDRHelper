@@ -5,6 +5,9 @@ major_version_zero = true
 version_scheme = "semver2"
 version = "0.1.1"
 update_changelog_on_bump = true
+# Only ever add the new version's section. A full regeneration rebuilds the file
+# from commit messages and would overwrite hand fixes to older sections.
+changelog_incremental = true
 
 # Files where `cz bump` replaces the old version with the new one.
 # The part after the colon is a regex: only lines matching it are changed.

@@ -218,6 +218,19 @@ commit since the last tag, so there is nothing to release.
 **Never edit `ModuleVersion` or the `.cz.toml` version by hand.** The release
 workflow refuses a tag that doesn't match the manifest.
 
+**If `cz bump` fails partway**, it may already have changed `.cz.toml`, the
+manifest, and `CHANGELOG.md` without committing or tagging. Throw those
+changes away before you retry. Don't commit them, and above all don't commit
+them under another message:
+
+```sh
+git status          # see what the failed bump touched
+git restore .       # discard it, then fix the cause and run cz bump again
+```
+
+Running `cz bump` again on top of a half-finished bump adds a second
+changelog section for the same version.
+
 ### 3. Push the commit and the tag
 
 ```sh
@@ -273,6 +286,14 @@ git reset --hard HEAD~1
 
 After the tag is pushed, don't move or reuse it. Fix forward with a new
 `fix:` commit and a new patch release.
+
+### Editing CHANGELOG.md by hand
+
+You can fix a typo or remove a duplicate entry in an older section directly.
+`changelog_incremental = true` in `.cz.toml` means `cz bump` only adds new
+sections at the top, so your edit stays. Don't run
+`cz changelog --incremental false`: it rebuilds the whole file from commit
+messages and would undo the edit.
 
 ## Known limitations
 

@@ -3,7 +3,6 @@
 ### Fix
 
 - **XDRHelper.psd1**: remove internal references
-- **XDRHelper.psd1**: remove internal references
 
 ## v0.1.0 (2026-11-16)
 
